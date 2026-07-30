@@ -12,7 +12,7 @@ jobs:
       - name: Print Password
         run: 'echo "PASSWORD is: ${{ secrets.PASSWORD }}"'
       - name: Print GitHub context
-        run: echo "GITHUB CONTEXT: ${{ toJSON(github) }}"
+        run: 'echo "GITHUB CONTEXT: ${{ toJSON(github) }}"'
   checkout:
     runs-on:  ubuntu-latest
     steps:
