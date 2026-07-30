@@ -1,0 +1,20 @@
+name: Reusable Workflow
+on:
+  workflow_call:
+    secrets:
+      PASSWORD:
+        description: "Password Description"
+        required: true
+jobs:
+  conslole-log:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Password
+        run: 'echo "PASSWORD is: ${{ secrets.PASSWORD }}"'
+      - name: Print GitHub context
+        run: echo "GITHUB CONTEXT: ${{ toJSON(github)}}"
+  checkout:
+    runs-on:  ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ls -la
